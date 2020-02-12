@@ -15,5 +15,9 @@ services:
       - "8080:8080"
     links:
       - "mongodb_container:mongo"
+  client:
+    build: ./client
+    ports:
+      - "80:80"
 volumes:
   mongodb_data_container:

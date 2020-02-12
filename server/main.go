@@ -9,6 +9,7 @@ import (
 	"os"
 
 	// "go.mongodb.org/mongo-driver/bson"
+	"github.com/rs/cors"
 	"go.mongodb.org/mongo-driver/mongo"
 	"go.mongodb.org/mongo-driver/mongo/options"
 )
@@ -21,8 +22,9 @@ type ParkingSpot struct {
 
 func main() {
 
-	http.HandleFunc("/", ExampleHandler1)
-	http.HandleFunc("/api", ExampleHandler)
+	mux := http.NewServeMux()
+	mux.HandleFunc("/", ExampleHandler1)
+	mux.HandleFunc("/api", ExampleHandler)
 
 	port := os.Getenv("PORT")
 	if port == "" {
@@ -30,7 +32,8 @@ func main() {
 	}
 
 	log.Println("** Service Started on Port " + port + " **")
-	if err := http.ListenAndServe(":"+port, nil); err != nil {
+	handler := cors.Default().Handler(mux)
+	if err := http.ListenAndServe(":"+port, handler); err != nil {
 		log.Fatal(err)
 	}
 }
