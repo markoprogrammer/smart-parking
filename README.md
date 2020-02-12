@@ -34,4 +34,4 @@ Setup load balancer routing to have this rules:
 
 domain.com redirect to clientaddress:80(custom container port)
 
-domain.com/api redirect to serveraddress:8080(customm container port)
+domain.com/api redirect to serveraddress:8080/api(customm container port)
