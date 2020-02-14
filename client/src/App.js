@@ -63,7 +63,7 @@ class SimpleMap extends Component {
         <CssBaseline />
         <div style={{ height: '100vh', width: '100%', display: 'flex', flexDirection: 'column' }}>
           <div>
-            <AppBar color="inherit" position="static">
+            <AppBar color="inherit">
               <Toolbar>
                 <IconButton edge="start" color="inherit" aria-label="menu">
                   <MenuIcon />
