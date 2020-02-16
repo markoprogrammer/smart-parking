@@ -50,7 +50,7 @@ func ExampleHandler1(w http.ResponseWriter, r *http.Request) {
 * ExampleHandler
 **/
 func ExampleHandler(w http.ResponseWriter, r *http.Request) {
-	clientOptions := options.Client().ApplyURI("mongodb://root:bojanmMarkomsmart322523102@104.45.77.70:27017")
+	clientOptions := options.Client().ApplyURI("mongodb://root:bojanmMarkomsmart322523102@mongo:27017")
 
 	// Connect to MongoDB
 	client, err := mongo.Connect(context.TODO(), clientOptions)

@@ -13,12 +13,17 @@ import Toolbar from '@material-ui/core/Toolbar';
 import IconButton from '@material-ui/core/IconButton';
 import MenuIcon from '@material-ui/icons/Menu';
 
+const AnyReactComponent = ({ text }) => <div>{text}</div>;
 
 class SimpleMap extends Component {
 
   constructor(props) {
     super(props);
     this.getUser = this.getUser.bind(this);
+    this.state = {
+      currentLatitude: null,
+      currentLongitude: null
+    }
   }
 
   static defaultProps = {
@@ -45,6 +50,26 @@ class SimpleMap extends Component {
 
   componentDidMount() {
     this.getUser();
+    this.tryGeolocation();
+  }
+
+  onLocationSet = (position) => {
+    const latitude = position.coords.latitude;
+    const longitude = position.coords.longitude;
+    this.setState({ currentLatitude: latitude, currentLongitude: longitude })
+  }
+
+  errorOnLocationSet = () => {
+    console.error('Unable to retrieve your location');
+  }
+
+  tryGeolocation = () => {
+    if (!navigator.geolocation) {
+      console.error('Geolocation is not supported by your browser');
+    } else {
+      console.log('Geolocation started');
+      navigator.geolocation.getCurrentPosition(onLocationSet, errorOnLocationSet);
+    }
   }
 
   render() {
@@ -68,7 +93,7 @@ class SimpleMap extends Component {
                 <IconButton edge="start" color="inherit" aria-label="menu">
                   <MenuIcon />
                 </IconButton>
-                <Typography variant="h6" style={{ flexGrow: 1}}>
+                <Typography variant="h6" style={{ flexGrow: 1 }}>
                   Smart Parking
                 </Typography>
                 <Button color="inherit">Login</Button>
@@ -78,10 +103,17 @@ class SimpleMap extends Component {
           <div style={{ flex: 1 }}>
             <GoogleMapReact
               bootstrapURLKeys={{ key: 'AIzaSyCQDmbFI-GQiniBNFEG40GE007ZUuOY6Uc' }}
-              defaultCenter={this.props.center}
+              defaultCenter={{ lat: this.state.currentLatitude || 44, lng: this.state.currentLongitude || 44}}
               defaultZoom={this.props.zoom}
               yesIWantToUseGoogleMapApiInternals
             >
+              {this.state.currentLatitude && this.state.currentLongitude &&
+                <AnyReactComponent
+                  lat={this.state.currentLatitude}
+                  lng={this.state.currentLongitude}
+                  text="My Marker"
+                />
+              }
             </GoogleMapReact>
           </div>
           <div style={{ display: "flex" }}>
