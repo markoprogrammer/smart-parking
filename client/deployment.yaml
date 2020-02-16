@@ -7,8 +7,8 @@ spec:
     app: client
   ports:
   - protocol: "TCP"
-    port: 443
-    targetPort: 443
+    port: 80
+    targetPort: 80
   type: LoadBalancer
 
 ---
@@ -30,4 +30,4 @@ spec:
       - name: client
         image: smartpkg.azurecr.io/client:#{Build.BuildId}#
         ports:
-        - containerPort: 443
+        - containerPort: 80

@@ -9,5 +9,5 @@ RUN yarn build
 # production environment
 FROM nginx:latest
 COPY --from=build /client/build /usr/share/nginx/html
-EXPOSE 443
+EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]
