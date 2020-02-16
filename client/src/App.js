@@ -68,7 +68,7 @@ class SimpleMap extends Component {
       console.error('Geolocation is not supported by your browser');
     } else {
       console.log('Geolocation started');
-      navigator.geolocation.getCurrentPosition(onLocationSet, errorOnLocationSet);
+      navigator.geolocation.getCurrentPosition(this.onLocationSet, this.errorOnLocationSet);
     }
   }
 
