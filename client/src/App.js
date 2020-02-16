@@ -101,20 +101,22 @@ class SimpleMap extends Component {
             </AppBar>
           </div>
           <div style={{ flex: 1 }}>
-            <GoogleMapReact
-              bootstrapURLKeys={{ key: 'AIzaSyCQDmbFI-GQiniBNFEG40GE007ZUuOY6Uc' }}
-              defaultCenter={{ lat: this.state.currentLatitude || 44, lng: this.state.currentLongitude || 44}}
-              defaultZoom={this.props.zoom}
-              yesIWantToUseGoogleMapApiInternals
-            >
-              {this.state.currentLatitude && this.state.currentLongitude &&
+            {this.state.currentLatitude && this.state.currentLongitude &&
+              <GoogleMapReact
+                bootstrapURLKeys={{ key: 'AIzaSyCQDmbFI-GQiniBNFEG40GE007ZUuOY6Uc' }}
+                defaultCenter={{ lat: this.state.currentLatitude || 44, lng: this.state.currentLongitude || 44 }}
+                defaultZoom={17}
+                yesIWantToUseGoogleMapApiInternals
+              >
                 <AnyReactComponent
                   lat={this.state.currentLatitude}
                   lng={this.state.currentLongitude}
                   text="My Marker"
+                  style={{zIndex: 1000, color: "red"}}
+                  key={1}
                 />
-              }
-            </GoogleMapReact>
+              </GoogleMapReact>
+            }
           </div>
           <div style={{ display: "flex" }}>
             <Button style={{ flex: 1 }} variant="outlined" size="medium">
