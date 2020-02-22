@@ -14,6 +14,13 @@ import IconButton from '@material-ui/core/IconButton';
 import MenuIcon from '@material-ui/icons/Menu';
 import './App.css'
 
+
+var blueCoords = [
+  { lat: 25.774, lng: -60.190 },
+  { lat: 18.466, lng: -46.118 },
+  { lat: 32.321, lng: -44.757 }
+];
+
 const AnyReactComponent = ({ text }) => <div className={'spot'}></div>;
 
 class SimpleMap extends Component {
@@ -73,6 +80,81 @@ class SimpleMap extends Component {
     }
   }
 
+    handleGoogleMapApi =(google) => {
+    console.log(google);
+
+    var redCoords = [
+      { lat: 25.774, lng: -80.190 },
+      { lat: 18.466, lng: -66.118 },
+      { lat: 32.321, lng: -64.757 }
+    ];
+
+    var greenCoords = [
+      { lat: 21, lng: -80 },
+      { lat: 11, lng: -66 },
+      { lat: 30, lng: -60 }
+    ];
+
+    // Construct a draggable red triangle with geodesic set to true.
+    new google.maps.Polygon({
+      map: google.map,
+      paths: redCoords,
+      strokeColor: '#FF0000',
+      strokeOpacity: 0.8,
+      strokeWeight: 2,
+      fillColor: '#FF0000',
+      fillOpacity: 0.35,
+      draggable: false,
+      editable: true,
+      geodesic: true
+    });
+
+    // Construct a draggable blue triangle with geodesic set to false.
+    let bluePolygon = new google.maps.Polygon({
+      map: google.map,
+      paths: blueCoords,
+      strokeColor: '#0000FF',
+      strokeOpacity: 0.8,
+      strokeWeight: 2,
+      fillColor: '#0000FF',
+      fillOpacity: 0.35,
+      draggable: true,
+      editable: true,
+      geodesic: false
+    });
+
+    new google.maps.Polygon({
+      map: google.map,
+      paths: greenCoords,
+      strokeColor: '#00FF00',
+      strokeOpacity: 0.8,
+      strokeWeight: 2,
+      fillColor: '#00FF00',
+      fillOpacity: 0.35,
+      draggable: true,
+      editable: true,
+      geodesic: false
+    });
+
+    google.map.addListener('click', function(e) {
+      console.log(e.latLng);
+      blueCoords.push({ lat: e.latLng.lat(), lng: e.latLng.lng() });
+      bluePolygon.setMap(null);
+      bluePolygon = new google.maps.Polygon({
+        map: google.map,
+        paths: blueCoords,
+        strokeColor: '#0000FF',
+        strokeOpacity: 0.8,
+        strokeWeight: 2,
+        fillColor: '#0000FF',
+        fillOpacity: 0.35,
+        draggable: true,
+        editable: true,
+        geodesic: false
+      });
+    });
+  }
+
   render() {
 
     const theme = createMuiTheme({
@@ -108,6 +190,8 @@ class SimpleMap extends Component {
                 defaultCenter={{ lat: this.state.currentLatitude || 44, lng: this.state.currentLongitude || 44 }}
                 defaultZoom={17}
                 yesIWantToUseGoogleMapApiInternals
+                onGoogleApiLoaded={this.handleGoogleMapApi}
+                options={map => ({ mapTypeId: map.MapTypeId.SATELLITE })}
               >
                 <AnyReactComponent
                   lat={this.state.currentLatitude}
