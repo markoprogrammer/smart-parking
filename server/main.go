@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"io"
 	"log"
@@ -25,6 +26,7 @@ func main() {
 	mux := http.NewServeMux()
 	mux.HandleFunc("/", ExampleHandler1)
 	mux.HandleFunc("/api", ExampleHandler)
+	mux.HandleFunc("/api/spot", PostCreate)
 
 	port := os.Getenv("PORT")
 	if port == "" {
@@ -74,6 +76,59 @@ func ExampleHandler(w http.ResponseWriter, r *http.Request) {
 
 	// Insert a single document
 	insertResult, err := collection.InsertOne(context.TODO(), testData)
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println("Inserted a single document: ", insertResult.InsertedID)
+
+	// Close the connection once no longer needed
+	err = client.Disconnect(context.TODO())
+
+	if err != nil {
+		log.Fatal(err)
+	} else {
+		fmt.Println("Connection to MongoDB closed.")
+	}
+	w.Header().Add("Content-Type", "application/json")
+	io.WriteString(w, `{"statusMongo":"ok"}`)
+}
+
+func PostCreate(w http.ResponseWriter, r *http.Request) {
+	// Declare a new Person struct.
+	var p ParkingSpot
+
+	// Try to decode the request body into the struct. If there is an error,
+	// respond to the client with the error message and a 400 status code.
+	err := json.NewDecoder(r.Body).Decode(&p)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+
+	// Do something with the Person struct...
+	fmt.Fprintf(w, "Ok ParkingSpot: %+v", p)
+
+	clientOptions := options.Client().ApplyURI("mongodb://root:bojanmMarkomsmart322523102@104.45.77.70:27017")
+
+	// Connect to MongoDB
+	client, err := mongo.Connect(context.TODO(), clientOptions)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	// Check the connection
+	err = client.Ping(context.TODO(), nil)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	fmt.Println("Connected to MongoDB!")
+
+	// Get a handle for your collection
+	collection := client.Database("smartparking").Collection("parkingspot")
+
+	// Insert a single document
+	insertResult, err := collection.InsertOne(context.TODO(), p)
 	if err != nil {
 		log.Fatal(err)
 	}

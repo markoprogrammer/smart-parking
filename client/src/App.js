@@ -12,8 +12,9 @@ import {
 import Toolbar from '@material-ui/core/Toolbar';
 import IconButton from '@material-ui/core/IconButton';
 import MenuIcon from '@material-ui/icons/Menu';
+import './App.css'
 
-const AnyReactComponent = ({ text }) => <div>{text}</div>;
+const AnyReactComponent = ({ text }) => <div className={'spot'}></div>;
 
 class SimpleMap extends Component {
 
@@ -112,7 +113,7 @@ class SimpleMap extends Component {
                   lat={this.state.currentLatitude}
                   lng={this.state.currentLongitude}
                   text="My Marker"
-                  style={{zIndex: 1000, color: "red"}}
+                  // style={{zIndex: 1000, backgroundColor: "red"}}
                   key={1}
                 />
               </GoogleMapReact>

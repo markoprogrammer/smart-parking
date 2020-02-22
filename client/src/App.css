@@ -1,0 +1,10 @@
+.spot {
+    background-color: #9191dc;
+    color: red;
+    border-radius: 50%;
+    z-index: 100000000;
+    width: 15px;
+    height: 15px;
+    border: solid 2px;
+    border-color: #022cfb;
+}
