@@ -188,7 +188,7 @@ class SimpleMap extends Component {
               <GoogleMapReact
                 bootstrapURLKeys={{ key: 'AIzaSyCQDmbFI-GQiniBNFEG40GE007ZUuOY6Uc' }}
                 defaultCenter={{ lat: this.state.currentLatitude || 44, lng: this.state.currentLongitude || 44 }}
-                defaultZoom={17}
+                defaultZoom={20}
                 yesIWantToUseGoogleMapApiInternals
                 onGoogleApiLoaded={this.handleGoogleMapApi}
                 options={map => ({ mapTypeId: map.MapTypeId.SATELLITE })}
