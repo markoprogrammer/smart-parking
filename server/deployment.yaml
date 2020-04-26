@@ -28,6 +28,6 @@ spec:
     spec:
       containers:
       - name: mongo
-        image: smartpkg.azurecr.io/api:#{Build.BuildId}#
+        image: testregi.azurecr.io/api:#{Build.BuildId}#
         ports:
         - containerPort: 8080
