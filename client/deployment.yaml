@@ -28,6 +28,6 @@ spec:
     spec:
       containers:
       - name: client
-        image: smartpkg.azurecr.io/client:#{Build.BuildId}#
+        image: testregi.azurecr.io/client:#{Build.BuildId}#
         ports:
         - containerPort: 80
